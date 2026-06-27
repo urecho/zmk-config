@@ -12,12 +12,13 @@
 #     shield: reviung41
 #
 ---
-# board 타깃: Zephyr 4.1 HWMv2 명명 (옛 nice_nano_v2 -> nice_nano/nrf52840/zmk).
+# 하드웨어: BoardSource uniCorne + Blok 컨트롤러 (RP2040, USB 전용).
+# board 타깃: HWMv2 명명 boardsource_blok/rp2040/zmk + corne shield (pro_micro 호환).
 # artifact-name 으로 다운로드 파일명을 corne_left/right 로 유지.
 include:
-  - board: nice_nano/nrf52840/zmk
+  - board: boardsource_blok/rp2040/zmk
     shield: corne_left
     artifact-name: corne_left
-  - board: nice_nano/nrf52840/zmk
+  - board: boardsource_blok/rp2040/zmk
     shield: corne_right
     artifact-name: corne_right

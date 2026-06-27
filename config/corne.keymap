@@ -6,17 +6,16 @@
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
-#include <dt-bindings/zmk/bt.h>
-#include <dt-bindings/zmk/rgb.h>
 #include <dt-bindings/zmk/pointing.h>
 
 /*
  * urecho Corne (ZMK) — Kyria(QMK) miryoku 매핑을 이식한 7-layer 구조.
  *
  * Source of truth = urecho/qmk_firmware 의 kyria/urecho keymap (miryoku 식).
- * 두 키보드 차이는 (a) corne thumb 3+3 (kyria 5+5 중 외곽 encoder 자리 + 내측 LCAG 제거),
- * (b) corne 은 무선 → BT 제어가 추가로 필요 (MEDIA layer 의 빈 top row 에 배치),
- * (c) corne 은 encoder/trackball 없음.
+ * 하드웨어: BoardSource uniCorne + Blok 컨트롤러 (RP2040, board=boardsource_blok/rp2040/zmk).
+ * Blok 은 USB 전용(BLE 없음) → BT 키 없음. kyria 와 차이는
+ * (a) corne thumb 3+3 (kyria 5+5 중 외곽 encoder 자리 + 내측 LCAG 제거),
+ * (b) corne 은 encoder/trackball 없음.
  *
  * Layer: 0 BASE / 1 MEDIA / 2 NAV / 3 MOUSE / 4 SYM / 5 NUM / 6 FUN
  *
@@ -65,16 +64,17 @@
         };
 
         media_layer {
-// MEDIA (좌 thumb 외 = ESC hold): BT(corne 전용) + RGB underglow + 미디어 + 스크린샷
+// MEDIA (좌 thumb 외 = ESC hold): 미디어 + 스크린샷
+// (RP2040/Blok = USB 전용 -> BT 없음. underglow overlay 없음 -> RGB 키 제거. 향후 추가 가능)
 // -----------------------------------------------------------------------------------------
-// | BTCLR| BT0 | BT1 | BT2 | BT3 | BT4 |   |     |     |     |     |     |      |
-// |      | TOG | SAI | HUI | BRI | EFF |   | MUTE| VOL-| VOL+| NEXT| PP  | SCRN |
-// |      |     | SAD | HUD | BRD | EFR |   |     |     |     |     |     |      |
+// |      |     |     |     |     |     |   |     |     |     |     |     |      |
+// |      |     |     |     |     |     |   | MUTE| VOL-| VOL+| NEXT| PP  | SCRN |
+// |      |     |     |     |     |     |   |     |     |     |     |     |      |
             bindings = <
-   &bt BT_CLR &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4    &trans       &trans        &trans       &trans       &trans   &trans
-   &trans     &rgb_ug RGB_TOG &rgb_ug RGB_SAI &rgb_ug RGB_HUI &rgb_ug RGB_BRI &rgb_ug RGB_EFF &kp C_MUTE   &kp C_VOL_DN  &kp C_VOL_UP &kp C_NEXT   &kp C_PP &kp LG(LC(LS(N4)))
-   &trans     &trans          &rgb_ug RGB_SAD &rgb_ug RGB_HUD &rgb_ug RGB_BRD &rgb_ug RGB_EFR &trans       &trans        &trans       &trans       &trans   &trans
-                              &trans          &trans          &trans                          &trans       &trans        &trans
+   &trans &trans &trans &trans &trans &trans   &trans     &trans       &trans       &trans     &trans   &trans
+   &trans &trans &trans &trans &trans &trans   &kp C_MUTE &kp C_VOL_DN &kp C_VOL_UP &kp C_NEXT &kp C_PP &kp LG(LC(LS(N4)))
+   &trans &trans &trans &trans &trans &trans   &trans     &trans       &trans       &trans     &trans   &trans
+                 &trans &trans &trans                     &trans       &trans       &trans
             >;
         };
 

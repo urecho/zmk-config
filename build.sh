@@ -40,8 +40,8 @@ docker run --rm \
         west zephyr-export
 
         for half in '"${HALVES[*]}"'; do
-            echo ">> 빌드: corne_$half (nice_nano_v2)"
-            west build -p -s zmk/app -d "build/$half" -b nice_nano/nrf52840/zmk -- \
+            echo ">> 빌드: corne_$half (boardsource_blok/rp2040/zmk)"
+            west build -p -s zmk/app -d "build/$half" -b boardsource_blok/rp2040/zmk -- \
                 -DSHIELD="corne_$half" \
                 -DZMK_CONFIG=/workspaces/zmk-config/config
             cp "build/$half/zephyr/zmk.uf2" "corne_$half.uf2"
