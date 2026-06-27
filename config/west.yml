@@ -5,7 +5,9 @@ manifest:
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: main
+      # zmk 본체 버전 pin (재현성). 최신 main (2026-06-20) 으로 고정.
+      # 릴리스 안정성을 원하면 v0.3 태그로 교체 가능 (v0.3 도 pointing 지원 확인됨).
+      revision: 64daf698e073e37b6748ac54f4eb48d8666af0b9
       import: app/west.yml
   self:
     path: config
