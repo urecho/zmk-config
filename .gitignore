@@ -1,0 +1,14 @@
+# ZMK / west local build workspace (gitignored — CI 와 로컬 빌드가 생성)
+.west/
+zmk/
+zephyr/
+modules/
+tools/
+bootloader/
+build/
+
+# 빌드 산출물
+*.uf2
+
+# OS
+.DS_Store

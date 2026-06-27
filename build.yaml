@@ -12,8 +12,12 @@
 #     shield: reviung41
 #
 ---
+# board 타깃: Zephyr 4.1 HWMv2 명명 (옛 nice_nano_v2 -> nice_nano/nrf52840/zmk).
+# artifact-name 으로 다운로드 파일명을 corne_left/right 로 유지.
 include:
-  - board: nice_nano_v2
+  - board: nice_nano/nrf52840/zmk
     shield: corne_left
-  - board: nice_nano_v2
+    artifact-name: corne_left
+  - board: nice_nano/nrf52840/zmk
     shield: corne_right
+    artifact-name: corne_right
