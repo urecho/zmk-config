@@ -109,16 +109,19 @@
         };
 
         sym_layer {
-// SYM (우 thumb 내 = ENT hold): 심볼 + 괄호
+// SYM (우 thumb 내 = ENT hold): 심볼 + 괄호. 양쪽 hand 에 전개.
+// 좌측 자리 = num_layer 의 숫자 자리 — 각 키는 그 숫자의 shift 문자.
+// 우측 행 1 외곽(base 의 \ 자리)은 파이프.
 // -----------------------------------------------------------------------------------------
-// |  ~   |  !  |  @  |  #  |  $  |  %  |   |  ^  |  &  |  *  |  (  |  )  |      |
-// |      |     |     |  ·  |  ·  |  ·  |   |  ·  |  -  |  =  |  [  |  ]  |      |
-// |      |     |     |  ·  |  ·  |  ·  |   |  ·  |  _  |  +  |  {  |  }  |      |
+// |  ~   |  !  |  @  |  #  |  $  |  %  |   |  ^  |  &  |  *  |  (  |  )  |  |   |
+// |      |  $  |  %  |  ^  |  &  |  *  |   |     |  -  |  =  |  [  |  ]  |      |
+// |      |  &  |  *  |  (  |  )  |  >  |   |     |  _  |  +  |  {  |  }  |      |
+//        | ESC | SPC | TAB |                  좌 thumb = bare ESC/SPC/TAB
             bindings = <
-   &kp TILDE &kp EXCL  &kp AT    &kp HASH &kp DLLR &kp PRCNT    &kp CARET &kp AMPS  &kp ASTRK &kp LPAR &kp RPAR &trans
-   &trans    &trans    &trans    &none    &none    &none        &none     &kp MINUS &kp EQUAL &kp LBKT &kp RBKT &trans
-   &trans    &trans    &trans    &none    &none    &none        &none     &kp UNDER &kp PLUS  &kp LBRC &kp RBRC &trans
-                       &trans    &trans   &trans                &trans    &trans    &trans
+   &kp TILDE &kp EXCL  &kp AT    &kp HASH  &kp DLLR &kp PRCNT    &kp CARET &kp AMPS  &kp ASTRK &kp LPAR &kp RPAR &kp PIPE
+   &trans    &kp DLLR  &kp PRCNT &kp CARET &kp AMPS  &kp ASTRK    &none     &kp MINUS &kp EQUAL &kp LBKT &kp RBKT &trans
+   &trans    &kp AMPS  &kp ASTRK &kp LPAR  &kp RPAR &kp GT       &none     &kp UNDER &kp PLUS  &kp LBRC &kp RBRC &trans
+                       &kp ESC   &kp SPACE &kp TAB               &trans    &trans    &trans
             >;
         };
 
@@ -126,29 +129,31 @@
 // NUM (우 thumb 중 = BSPC hold): top row 숫자 + 양쪽 numpad
 // -----------------------------------------------------------------------------------------
 // |  `   |  1  |  2  |  3  |  4  |  5  |   |  6  |  7  |  8  |  9  |  0  |      |
-// |      |  4  |  5  |  6  |     |     |   |     |  4  |  5  |  6  |     |      |
-// |      |  7  |  8  |  9  |  0  |     |   |     |  1  |  2  |  3  |  .  |      |
+// |      |  4  |  5  |  6  |  7  |  8  |   |     |  4  |  5  |  6  |     |      |
+// |      |  7  |  8  |  9  |  0  |  .  |   |     |  1  |  2  |  3  |  .  |      |
 //        | ESC | SPC | TAB |                  좌 thumb = bare ESC/SPC/TAB
             bindings = <
    &kp GRAVE &kp N1   &kp N2   &kp N3   &kp N4   &kp N5     &kp N6   &kp N7   &kp N8   &kp N9   &kp N0   &trans
-   &trans    &kp N4   &kp N5   &kp N6   &trans   &trans     &trans   &kp N4   &kp N5   &kp N6   &trans   &trans
-   &trans    &kp N7   &kp N8   &kp N9   &kp N0   &trans     &trans   &kp N1   &kp N2   &kp N3   &kp DOT  &trans
+   &trans    &kp N4   &kp N5   &kp N6   &kp N7   &kp N8     &trans   &kp N4   &kp N5   &kp N6   &trans   &trans
+   &trans    &kp N7   &kp N8   &kp N9   &kp N0   &kp DOT    &trans   &kp N1   &kp N2   &kp N3   &kp DOT  &trans
                       &kp ESC  &kp SPACE &kp TAB           &trans   &trans   &trans
             >;
         };
 
         fun_layer {
-// FUN (우 thumb 외 = DEL hold): F-key (자리 = NUM 의 숫자 위치)
+// FUN (우 thumb 외 = DEL hold): F-키. 양쪽 hand 에 전개.
+// 좌측 자리 = num_layer 의 숫자 자리 — 숫자 N 자리에 F<N> (0 은 F10).
+// F11/F12 는 양쪽 외곽 열의 행 2/행 3.
 // -----------------------------------------------------------------------------------------
-// |      | F1  | F2  | F3  | F4  | F5  |   | F6  | F7  | F8  | F9  | F10 | F11  |
-// |      | F11 | F12 |     |     |     |   |     | F4  | F5  | F6  |     | F12  |
-// |      |     |     |     |     |     |   |     | F1  | F2  | F3  |     |      |
+// |      | F1  | F2  | F3  | F4  | F5  |   | F6  | F7  | F8  | F9  | F10 |      |
+// | F11  | F4  | F5  | F6  | F7  | F8  |   |     | F4  | F5  | F6  |     | F11  |
+// | F12  | F7  | F8  | F9  | F10 |     |   |     | F1  | F2  | F3  |     | F12  |
 //        | ESC | SPC | TAB |                  좌 thumb = bare ESC/SPC/TAB
             bindings = <
-   &trans &kp F1   &kp F2   &kp F3   &kp F4   &kp F5     &kp F6   &kp F7   &kp F8   &kp F9   &kp F10  &kp F11
-   &trans &kp F11  &kp F12  &trans   &trans   &trans     &trans   &kp F4   &kp F5   &kp F6   &trans   &kp F12
-   &trans &trans   &trans   &trans   &trans   &trans     &trans   &kp F1   &kp F2   &kp F3   &trans   &trans
-                   &kp ESC  &kp SPACE &kp TAB           &trans   &trans   &trans
+   &trans  &kp F1   &kp F2   &kp F3    &kp F4  &kp F5      &kp F6 &kp F7   &kp F8   &kp F9   &kp F10 &trans
+   &kp F11 &kp F4   &kp F5   &kp F6    &kp F7  &kp F8      &trans &kp F4   &kp F5   &kp F6   &trans  &kp F11
+   &kp F12 &kp F7   &kp F8   &kp F9    &kp F10 &trans      &trans &kp F1   &kp F2   &kp F3   &trans  &kp F12
+                    &kp ESC  &kp SPACE &kp TAB             &trans &trans   &trans
             >;
         };
 
